@@ -10,7 +10,7 @@
 
 ## Demo
 
-- **Demo video (3 minutes):** _add the public link here_
+- **Demo video (5 minutes):** _https://drive.google.com/drive/folders/1o_Zk34QO5X_dYfDZKd_vSA-7DihmsAgA?usp=sharing_
 - **Live link:** _https://khetsaathi-xi.vercel.app/_
 - **Slides:** [`docs/slides.pdf`](docs/slides.pdf)
 
