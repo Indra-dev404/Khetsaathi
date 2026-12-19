@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 470" font-family="Arial, sans-serif" font-size="15">
+  <rect width="900" height="470" fill="#f7f7f2"/>
+  <text x="450" y="34" text-anchor="middle" font-size="20" font-weight="bold">KhetSaathi: how one conversation works</text>
+  <g stroke="#166534" stroke-width="2" fill="#ffffff">
+    <rect x="30" y="70" width="230" height="330" rx="14"/>
+    <rect x="335" y="70" width="230" height="330" rx="14"/>
+    <rect x="640" y="70" width="230" height="90" rx="14" fill="#dcfce7"/>
+    <rect x="640" y="190" width="230" height="90" rx="14"/>
+    <rect x="640" y="310" width="230" height="90" rx="14"/>
+  </g>
+  <text x="145" y="100" text-anchor="middle" font-weight="bold">Farmer's phone (browser)</text>
+  <text x="50" y="135">1. Consent, once</text>
+  <text x="50" y="165">2. Speaks in Bengali</text>
+  <text x="50" y="187" font-size="13" fill="#57534e">Web Speech API, bn-IN</text>
+  <text x="50" y="225">7. Hears the advice</text>
+  <text x="50" y="247" font-size="13" fill="#57534e">speechSynthesis</text>
+  <text x="50" y="285">8. ONE next step + when</text>
+  <text x="50" y="315">9. "I will" / "I cannot"</text>
+  <text x="50" y="345">10. Notebook panel:</text>
+  <text x="50" y="367" font-size="13" fill="#57534e">see, change, forget me</text>
+  <text x="450" y="100" text-anchor="middle" font-weight="bold">Next.js server (keys stay here)</text>
+  <text x="355" y="135">src/server/advice.ts</text>
+  <text x="355" y="165">3. Recall (briefing)</text>
+  <text x="355" y="195">4. Forecast + alert rules</text>
+  <text x="355" y="225">5. Wording, fixed shape:</text>
+  <text x="355" y="247" font-size="13" fill="#57534e">advice, next_step, when</text>
+  <text x="355" y="285">6. Save the farmer's words</text>
+  <text x="355" y="307" font-size="13" fill="#57534e">with said_at; never the reply</text>
+  <text x="355" y="345">src/memory/geniffy.ts</text>
+  <text x="355" y="367" font-size="13" fill="#57534e">the only Geniffy code</text>
+  <text x="755" y="100" text-anchor="middle" font-weight="bold">Geniffy</text>
+  <text x="755" y="124" text-anchor="middle" font-size="13">one space per farmer</text>
+  <text x="755" y="144" text-anchor="middle" font-size="13">briefing, add, correct, forget</text>
+  <text x="755" y="225" text-anchor="middle" font-weight="bold">Open-Meteo</text>
+  <text x="755" y="249" text-anchor="middle" font-size="13">rain, wind, gusts (no key)</text>
+  <text x="755" y="345" text-anchor="middle" font-weight="bold">Gemini</text>
+  <text x="755" y="369" text-anchor="middle" font-size="13">Bengali wording only</text>
+  <g stroke="#1c1917" stroke-width="2" fill="none" marker-end="url(#a)">
+    <path d="M260 165 H335"/>
+    <path d="M335 230 H260"/>
+    <path d="M565 115 H640"/>
+    <path d="M565 235 H640"/>
+    <path d="M565 355 H640"/>
+  </g>
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#1c1917"/></marker></defs>
+  <text x="450" y="440" text-anchor="middle" font-size="14" fill="#57534e">Farmer history lives only in Geniffy. Take Geniffy away and the notebook has nothing to read or write.</text>
+</svg>
