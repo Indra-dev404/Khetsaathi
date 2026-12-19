@@ -11,7 +11,7 @@
 ## Demo
 
 - **Demo video (3 minutes):** _add the public link here_
-- **Live link:** _add the Vercel link here, if deployed_
+- **Live link:** _https://khetsaathi-xi.vercel.app/_
 - **Slides:** [`docs/slides.pdf`](docs/slides.pdf)
 
 The demo shows the four steps the rule book asks for, in order:
