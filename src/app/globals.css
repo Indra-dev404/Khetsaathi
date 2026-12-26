@@ -1,11 +1,20 @@
 @import "tailwindcss";
 
-/* Light page for slow connections: system fonts only, no web fonts, no images. */
+/* Light page for slow connections: system fonts only, no web fonts, two small images. */
 :root {
   --paddy: #166534;
+  --paddy-deep: #0b3d22;
+  --paddy-mid: #15803d;
   --paddy-soft: #dcfce7;
+  --gold: #e9b949;
+  --gold-deep: #b7791f;
   --straw: #fef3c7;
+  --cream: #faf6ea;
   --soil: #1c1917;
+  --line: #e8e1cf;
+  --radius: 1.4rem;
+  --shadow: 0 1px 2px rgba(28, 25, 23, 0.06), 0 8px 24px -8px rgba(11, 61, 34, 0.18);
+  --shadow-lg: 0 2px 4px rgba(28, 25, 23, 0.08), 0 18px 40px -12px rgba(11, 61, 34, 0.35);
 }
 
 html {
@@ -13,7 +22,9 @@ html {
 }
 
 body {
-  background: #f7f7f2;
+  background: var(--cream);
+  background-image: radial-gradient(1200px 500px at 50% -200px, #e7f3df 0%, rgba(231, 243, 223, 0) 70%);
+  background-repeat: no-repeat;
   color: var(--soil);
   font-family: "Noto Sans Bengali", "Nirmala UI", "Vrinda", "Kohinoor Bangla", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
   line-height: 1.55;
@@ -29,13 +40,333 @@ button:disabled {
   opacity: 0.55;
 }
 
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 2px;
+}
+
+/* ---------- Design system (final-day UI pass). Looks only; no behaviour lives here. ---------- */
+
+.kk-card {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.kk-fade {
+  animation: kk-fade 0.35s ease-out both;
+}
+@keyframes kk-fade {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+
+.kk-label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: #57534e;
+}
+
+/* Buttons */
+.kk-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  border-radius: 1.1rem;
+  font-weight: 700;
+  transition: transform 0.12s ease, box-shadow 0.12s ease, background-color 0.12s ease;
+}
+.kk-btn:active:not(:disabled) {
+  transform: translateY(1px) scale(0.99);
+}
+.kk-btn-primary {
+  color: #fff;
+  background: linear-gradient(180deg, #1b7a3f 0%, #14532d 100%);
+  box-shadow: 0 6px 16px -6px rgba(20, 83, 45, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+.kk-btn-gold {
+  color: #3b2a05;
+  background: linear-gradient(180deg, #f6d375 0%, #e9b949 100%);
+  box-shadow: 0 6px 16px -6px rgba(183, 121, 31, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.5);
+}
+.kk-btn-ghost {
+  color: var(--soil);
+  background: #fff;
+  border: 2px solid #d6cfbd;
+}
+.kk-btn-soft {
+  color: #14532d;
+  background: #e9f5e4;
+}
+.kk-btn-wa {
+  color: #fff;
+  background: linear-gradient(180deg, #19a391 0%, #128c7e 100%);
+  box-shadow: 0 6px 16px -6px rgba(18, 140, 126, 0.7);
+}
+
+/* Language toggle */
+.kk-lang {
+  flex-shrink: 0;
+  border-radius: 999px;
+  border: 2px solid #166534;
+  background: #fff;
+  color: #14532d;
+  padding: 0.25rem 0.85rem;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+.kk-on-green .kk-lang {
+  border-color: rgba(255, 255, 255, 0.55);
+  background: rgba(255, 255, 255, 0.14);
+  color: #fff;
+}
+
+/* Home hero */
+.kk-hero {
+  color: #fff;
+  background:
+    radial-gradient(420px 220px at 88% -10%, rgba(233, 185, 73, 0.42) 0%, rgba(233, 185, 73, 0) 70%),
+    linear-gradient(160deg, #0b3d22 0%, #14632f 55%, #1b7a3f 100%);
+  border-radius: 0 0 2rem 2rem;
+  box-shadow: var(--shadow-lg);
+}
+.kk-hero-logo {
+  border-radius: 1.3rem;
+  box-shadow: 0 0 0 3px rgba(233, 185, 73, 0.75), 0 10px 24px -8px rgba(0, 0, 0, 0.6);
+}
+.kk-hero-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  padding: 0.2rem 0.7rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+/* Farmer picker */
+.kk-farmer {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0.85rem 1rem;
+  text-align: left;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  transition: transform 0.12s ease, border-color 0.12s ease;
+}
+.kk-farmer:hover {
+  border-color: #86c79a;
+  transform: translateY(-1px);
+}
+.kk-farmer:active {
+  transform: scale(0.99);
+  background: #f3faf0;
+}
+.kk-avatar {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  background: linear-gradient(145deg, #fde9a8 0%, #bfe6c6 100%);
+  box-shadow: inset 0 0 0 2px #fff, 0 0 0 2px #cfe8d3;
+}
+.kk-chevron {
+  margin-left: auto;
+  flex-shrink: 0;
+  color: #166534;
+  font-size: 1.6rem;
+  line-height: 1;
+}
+
+.kk-input {
+  width: 100%;
+  border-radius: 1rem;
+  border: 2px solid #d6cfbd;
+  background: #fff;
+  padding: 0.7rem 0.85rem;
+  font-size: 1.05rem;
+}
+.kk-input:focus {
+  border-color: #166534;
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(22, 101, 52, 0.18);
+}
+
+/* Farmer screen top bar */
+.kk-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  color: #fff;
+  background: linear-gradient(120deg, #0b3d22 0%, #166534 100%);
+  box-shadow: 0 6px 18px -8px rgba(11, 61, 34, 0.7);
+}
+
+/* Weather card */
+.kk-weather {
+  background: linear-gradient(160deg, #eaf5fb 0%, #f7fbf2 100%);
+  border: 1px solid #d5e7ef;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 0.9rem 1rem;
+}
+.kk-stat {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  border-radius: 999px;
+  background: #fff;
+  border: 1px solid #d5e7ef;
+  padding: 0.2rem 0.65rem;
+  font-size: 0.88rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.kk-pill {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  background: #dcfce7;
+  color: #14532d;
+  border: 1px solid #a7dfb8;
+  padding: 0.15rem 0.6rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* The microphone: the one thing the eye should land on */
+.kk-mic-stage {
+  background:
+    radial-gradient(260px 200px at 50% 38%, #e3f4e0 0%, rgba(227, 244, 224, 0) 72%),
+    #fff;
+}
+.kk-mic {
+  position: relative;
+  color: #fff;
+  background: radial-gradient(circle at 35% 28%, #2aa35a 0%, #166534 55%, #0b3d22 100%);
+  box-shadow: 0 0 0 8px rgba(22, 101, 52, 0.12), 0 0 0 18px rgba(22, 101, 52, 0.06), 0 16px 30px -10px rgba(11, 61, 34, 0.75);
+  transition: transform 0.12s ease;
+}
+.kk-mic:active:not(:disabled) {
+  transform: scale(0.97);
+}
+.kk-mic-on {
+  background: radial-gradient(circle at 35% 28%, #f87171 0%, #dc2626 55%, #991b1b 100%);
+}
 @keyframes kk-pulse {
-  0% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.55); }
-  100% { box-shadow: 0 0 0 26px rgba(220, 38, 38, 0); }
+  0% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.55), 0 16px 30px -10px rgba(153, 27, 27, 0.75); }
+  100% { box-shadow: 0 0 0 30px rgba(220, 38, 38, 0), 0 16px 30px -10px rgba(153, 27, 27, 0.75); }
 }
 .kk-listening {
   animation: kk-pulse 1.2s infinite;
 }
+
+/* The one next step */
+.kk-next {
+  color: #fff;
+  background:
+    radial-gradient(300px 160px at 100% 0%, rgba(233, 185, 73, 0.35) 0%, rgba(233, 185, 73, 0) 70%),
+    linear-gradient(160deg, #0b3d22 0%, #166534 100%);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-lg);
+}
+.kk-when {
+  color: var(--soil);
+  background: linear-gradient(180deg, #fff7dc 0%, #fdecb0 100%);
+  border-left: 6px solid var(--gold);
+  border-radius: 1rem;
+}
+
+/* Pending task card */
+.kk-task {
+  background: linear-gradient(180deg, #fffaeb 0%, #fff3cf 100%);
+  border: 2px solid var(--gold);
+  border-radius: var(--radius);
+  box-shadow: 0 10px 26px -12px rgba(183, 121, 31, 0.55);
+}
+
+/* Timeline */
+.kk-timeline {
+  position: relative;
+  margin-left: 0.45rem;
+  padding-left: 1.35rem;
+  border-left: 3px solid #cfe8d3;
+}
+.kk-timeline > li {
+  position: relative;
+}
+.kk-timeline > li::before {
+  content: "";
+  position: absolute;
+  left: calc(-1.35rem - 9px);
+  top: 0.35rem;
+  width: 15px;
+  height: 15px;
+  border-radius: 999px;
+  background: #166534;
+  box-shadow: 0 0 0 4px #fff, 0 0 0 5px #cfe8d3;
+}
+
+/* Bottom tab bar */
+.kk-tabbar {
+  background: #fff;
+  border-top: 1px solid var(--line);
+  box-shadow: 0 -10px 30px -14px rgba(11, 61, 34, 0.35);
+}
+.kk-tab {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.1rem;
+  border-radius: 1rem;
+  padding: 0.4rem 0.2rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  line-height: 1.25;
+  color: #14532d;
+}
+.kk-tab:active:not(:disabled) {
+  background: #e9f5e4;
+}
+.kk-tab-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 999px;
+  background: #e9f5e4;
+  font-size: 1.3rem;
+}
+.kk-tab-main .kk-tab-icon {
+  color: #fff;
+  background: linear-gradient(180deg, #1b7a3f 0%, #14532d 100%);
+  box-shadow: 0 6px 14px -6px rgba(20, 83, 45, 0.8);
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .kk-listening { animation: none; }
+  .kk-listening,
+  .kk-fade {
+    animation: none;
+  }
+  .kk-btn,
+  .kk-farmer,
+  .kk-mic {
+    transition: none;
+  }
 }

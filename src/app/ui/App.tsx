@@ -7,6 +7,8 @@ import { listenSupported, useSpeak } from "./speech";
 import { VoiceBox } from "./VoiceBox";
 import { NotebookSheet, RecordSheet, fmtDate } from "./Sheets";
 import { TodayTask, WhatsAppButton, stepMessage } from "./TodayTask";
+import { PlotTimeline } from "./PlotTimeline";
+import { DamageRecord } from "./DamageRecord";
 
 type SaveState = "idle" | "learning" | "learned" | "failed";
 
@@ -47,7 +49,7 @@ function ThankYouCard() {
   return (
     <section
       lang="bn"
-      className="mt-8 overflow-hidden rounded-3xl shadow"
+      className="kk-fade mt-8 overflow-hidden rounded-3xl shadow-lg"
       style={{
         backgroundImage: "linear-gradient(180deg, rgba(6,40,20,0) 0%, rgba(6,40,20,0.15) 35%, rgba(6,40,20,0.8) 100%), url(/thank-you-farmers.webp)",
         backgroundSize: "cover",
@@ -93,26 +95,38 @@ function Setup({ status }: { status: Status }) {
 }
 
 function WeatherStrip({ t, lang, weather, loading }: { t: Strings; lang: Lang; weather: Weather | null; loading?: boolean }) {
-  if (!weather) return <p className="rounded-2xl bg-stone-200 p-3 text-base">☁ {loading ? t.weatherLoading : t.noWeather}</p>;
+  if (!weather) return <p className="kk-weather text-base text-stone-600">☁ {loading ? t.weatherLoading : t.noWeather}</p>;
+  const shortDay = (x: string) => fmtDate(x, lang).replace(/,? ?\S{4}$/, "");
   const d = weather.days[0];
   const alertText = weather.alert === "none" ? null : t[`alert_${weather.alert}`];
   return (
     <div className="space-y-2">
       {alertText && (
-        <p className="rounded-2xl bg-red-700 p-3 text-lg font-bold text-white" role="alert">
+        <p className="rounded-2xl bg-red-700 p-3 text-lg font-bold text-white shadow-lg" role="alert">
           ⚠ {alertText} · {fmtDate(weather.alertDate, lang)}
         </p>
       )}
       {d && (
-        <p className="flex flex-wrap gap-x-4 gap-y-1 rounded-2xl bg-sky-100 p-3 text-base">
-          <span className="font-semibold">{fmtDate(d.date, lang)}</span>
-          <span>🌧 {d.rainMm} {t.mm}</span>
-          <span>💨 {Math.round(d.windKmh)} {t.kmh}</span>
-          <span>🌡 {Math.round(d.tMin)}–{Math.round(d.tMax)}°</span>
-          <span>
-            💧 {weather.sprayDays.length ? `${t.sprayOk}: ${weather.sprayDays.map((x) => fmtDate(x, lang).replace(/,? ?\d{4}$/, "")).join(", ")}` : t.noSprayDay}
-          </span>
-        </p>
+        <div className="kk-weather">
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="w-full text-lg font-bold text-sky-900 sm:mr-auto sm:w-auto">📅 {fmtDate(d.date, lang)}</span>
+            <span className="kk-stat">🌧 {d.rainMm} {t.mm}</span>
+            <span className="kk-stat">💨 {Math.round(d.windKmh)} {t.kmh}</span>
+            <span className="kk-stat">🌡 {Math.round(d.tMin)}–{Math.round(d.tMax)}°</span>
+          </div>
+          <div className="mt-3 flex flex-wrap items-center gap-2 border-t border-sky-200 pt-3">
+            {weather.sprayDays.length ? (
+              <>
+                <span className="text-sm font-bold text-green-900">💧 {t.sprayOk}</span>
+                {weather.sprayDays.map((x) => (
+                  <span key={x} className="kk-pill">{shortDay(x)}</span>
+                ))}
+              </>
+            ) : (
+              <span className="text-sm font-bold text-amber-900">💧 {t.noSprayDay}</span>
+            )}
+          </div>
+        </div>
       )}
     </div>
   );
@@ -327,7 +341,7 @@ export default function App() {
         setLang(next);
         writeJson(LS.lang, next);
       }}
-      className="rounded-full border-2 border-green-800 px-3 py-1 text-base font-semibold text-green-900"
+      className="kk-lang"
     >
       {lang === "bn" ? "English" : "বাংলা"}
     </button>
@@ -338,51 +352,59 @@ export default function App() {
     return (
       <>
         {banner}
-        <main className="mx-auto max-w-xl p-5">
-          <div className="flex items-start justify-between gap-3">
-            <div className="flex items-center gap-3">
+        <header className="kk-hero kk-on-green">
+          <div className="mx-auto max-w-xl px-5 pb-8 pt-5">
+            <div className="flex justify-end">{langButton}</div>
+            <div className="mt-2 flex items-center gap-4">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/logo.png" alt="" width={64} height={64} className="h-16 w-16 shrink-0 rounded-2xl shadow" />
-              <div>
-                <h1 className="text-3xl font-bold text-green-900">{t.appName}</h1>
-                <p className="text-lg text-stone-600">{t.tagline}</p>
+              <img src="/logo.png" alt="" width={88} height={88} className="kk-hero-logo h-20 w-20 shrink-0" />
+              <div className="min-w-0">
+                <h1 className="text-4xl font-bold leading-tight">{t.appName}</h1>
+                <p className="mt-1 text-lg leading-snug" style={{ color: "#fde68a" }}>{t.tagline}</p>
               </div>
             </div>
-            {langButton}
+            <div className="mt-4 flex flex-wrap gap-2" aria-hidden="true">
+              <span className="kk-hero-chip">🎤 {lang === "bn" ? "মুখে বলুন" : "Speak"}</span>
+              <span className="kk-hero-chip">📒 {lang === "bn" ? "মনে রাখে" : "Remembers"}</span>
+              <span className="kk-hero-chip">➜ {lang === "bn" ? "একটাই কাজ" : "One next step"}</span>
+            </div>
           </div>
-          <h2 className="mt-6 text-2xl font-bold">{t.whoAreYou}</h2>
+        </header>
+        <main className="mx-auto max-w-xl p-5">
+          <h2 className="text-2xl font-bold text-green-900">{t.whoAreYou}</h2>
           <div className="mt-3 space-y-3">
             {[...status.farmers, ...customFarmers].map((f) => (
-              <button key={f.id} type="button" onClick={() => pickFarmer(f)} className="flex w-full items-center gap-4 rounded-2xl border-2 border-stone-200 bg-white p-4 text-left active:bg-green-50">
-                <span className="text-4xl" aria-hidden="true">🧑‍🌾</span>
-                <span>
-                  <span className="block text-xl font-bold">{lang === "bn" ? f.name : f.nameEn}</span>
-                  <span className="block text-base text-stone-600">
-                    {placeName(f.placeKey)}
+              <button key={f.id} type="button" onClick={() => pickFarmer(f)} className="kk-farmer kk-fade">
+                <span className="kk-avatar h-14 w-14 text-3xl" aria-hidden="true">🧑‍🌾</span>
+                <span className="min-w-0">
+                  <span className="block text-xl font-bold leading-tight">{lang === "bn" ? f.name : f.nameEn}</span>
+                  <span className="block text-sm text-stone-600">
+                    📍 {placeName(f.placeKey)}
                     {f.demo ? ` · ${t.demoFarmer}` : ""}
                   </span>
                 </span>
+                <span className="kk-chevron" aria-hidden="true">›</span>
               </button>
             ))}
           </div>
-          <div className="mt-6 rounded-2xl border-2 border-dashed border-stone-300 p-4">
-            <h3 className="text-xl font-bold">➕ {t.newFarmer}</h3>
-            <input value={newName} onChange={(e) => setNewName(e.target.value)} placeholder={t.yourName} maxLength={40} className="mt-3 w-full rounded-xl border-2 border-stone-300 bg-white px-3 py-3 text-lg" />
-            <select value={newPlace} onChange={(e) => setNewPlace(e.target.value)} aria-label={t.yourPlace} className="mt-3 w-full rounded-xl border-2 border-stone-300 bg-white px-3 py-3 text-lg">
+          <div className="kk-card mt-6 p-4">
+            <h3 className="text-xl font-bold text-green-900">➕ {t.newFarmer}</h3>
+            <input value={newName} onChange={(e) => setNewName(e.target.value)} placeholder={t.yourName} maxLength={40} className="kk-input mt-3" />
+            <select value={newPlace} onChange={(e) => setNewPlace(e.target.value)} aria-label={t.yourPlace} className="kk-input mt-3">
               {places.map((p) => (
                 <option key={p.key} value={p.key}>
                   {lang === "bn" ? p.bn : p.en}
                 </option>
               ))}
             </select>
-            <button type="button" onClick={addFarmer} disabled={!newName.trim()} className="mt-3 w-full rounded-2xl bg-green-800 py-3 text-xl font-bold text-white">
+            <button type="button" onClick={addFarmer} disabled={!newName.trim()} className="kk-btn kk-btn-primary mt-3 w-full py-3 text-xl">
               {t.start}
             </button>
-            <p className="mt-3 text-base text-stone-600">ⓘ {t.testDataOnly}</p>
+            <p className="mt-3 text-sm text-stone-600">ⓘ {t.testDataOnly}</p>
           </div>
           <ThankYouCard />
           <p className="mt-6 text-center">
-            <Link href="/village" className="text-lg text-green-900 underline">
+            <Link href="/village" className="kk-btn kk-btn-soft px-5 py-3 text-lg">
               🏘 {t.villageView}
             </Link>
           </p>
@@ -398,18 +420,18 @@ export default function App() {
         {banner}
         <main className="mx-auto max-w-xl p-5">
           <div className="flex justify-end">{langButton}</div>
-          <div className="mt-4 rounded-3xl bg-white p-6 shadow">
-            <p className="text-5xl" aria-hidden="true">📒</p>
-            <h1 className="mt-2 text-3xl font-bold">{t.consentTitle}</h1>
+          <div className="kk-card kk-fade mt-4 p-6">
+            <p className="kk-avatar h-20 w-20 text-5xl" aria-hidden="true">📒</p>
+            <h1 className="mt-4 text-3xl font-bold leading-tight text-green-900">{t.consentTitle}</h1>
             <p className="mt-4 text-xl">{t.consentBody1}</p>
             <p className="mt-3 text-xl">{t.consentBody2}</p>
-            <button type="button" onClick={() => speak(`${t.consentTitle} ${t.consentBody1} ${t.consentBody2}`)} className="mt-4 rounded-full bg-stone-200 px-4 py-2 text-lg font-semibold">
+            <button type="button" onClick={() => speak(`${t.consentTitle} ${t.consentBody1} ${t.consentBody2}`)} className="kk-btn kk-btn-soft mt-4 px-5 py-2 text-lg">
               🔊 {t.listen}
             </button>
-            <button type="button" onClick={() => answerConsent(true)} className="mt-6 w-full rounded-2xl bg-green-800 py-5 text-2xl font-bold text-white">
+            <button type="button" onClick={() => answerConsent(true)} className="kk-btn kk-btn-primary mt-6 w-full py-5 text-2xl">
               ✓ {t.consentYes}
             </button>
-            <button type="button" onClick={() => answerConsent(false)} className="mt-3 w-full rounded-2xl border-2 border-stone-400 py-4 text-xl font-semibold">
+            <button type="button" onClick={() => answerConsent(false)} className="kk-btn kk-btn-ghost mt-3 w-full py-4 text-xl">
               ✕ {t.consentNo}
             </button>
           </div>
@@ -429,22 +451,24 @@ export default function App() {
           🎬 {t.demoActive}: {fmtDate(todayIso, lang)} ({demoDaysAgo} {t.demoDaysAgo})
         </p>
       )}
-      <main className="mx-auto max-w-xl space-y-4 p-4 pb-28">
-        <header className="flex items-center justify-between gap-2">
-          <button type="button" onClick={() => pickFarmer(null)} className="flex items-center gap-2 text-left" aria-label={t.switchFarmer}>
-            <span className="text-3xl" aria-hidden="true">🧑‍🌾</span>
-            <span>
+      <header className="kk-topbar kk-on-green">
+        <div className="mx-auto flex max-w-xl items-center justify-between gap-2 px-4 py-3">
+          <button type="button" onClick={() => pickFarmer(null)} className="flex min-w-0 items-center gap-3 text-left" aria-label={t.switchFarmer}>
+            <span className="kk-avatar h-12 w-12 text-2xl" aria-hidden="true">🧑‍🌾</span>
+            <span className="min-w-0">
               <span className="block text-xl font-bold leading-tight">{lang === "bn" ? farmer.name : farmer.nameEn}</span>
-              <span className="block text-sm text-stone-600">{placeName(farmer.placeKey)} · ⇄ {t.switchFarmer}</span>
+              <span className="block text-sm" style={{ color: "#d9f2df" }}>📍 {placeName(farmer.placeKey)} · ⇄ {t.switchFarmer}</span>
             </span>
           </button>
           {langButton}
-        </header>
+        </div>
+      </header>
+      <main className="mx-auto max-w-xl space-y-4 p-4 pb-32">
 
         {!consented && (
-          <div className="flex items-center justify-between gap-3 rounded-2xl bg-amber-100 p-3 text-base">
+          <div className="flex items-center justify-between gap-3 rounded-2xl border border-amber-300 bg-amber-100 p-3 text-base">
             <span>🔒 {t.notSaving}</span>
-            <button type="button" onClick={() => answerConsent(true)} className="shrink-0 rounded-full bg-green-800 px-3 py-2 font-semibold text-white">
+            <button type="button" onClick={() => answerConsent(true)} className="kk-btn kk-btn-primary shrink-0 px-4 py-2">
               {t.giveConsent}
             </button>
           </div>
@@ -464,68 +488,68 @@ export default function App() {
           />
         )}
 
-        <section className="rounded-3xl bg-white p-5 shadow">
+        <section className="kk-card kk-mic-stage px-5 pb-5 pt-8">
           <VoiceBox t={t} lang={lang} canListen={canListen} disabled={busy || !online} onText={(text) => ask(text)} />
-          <button type="button" onClick={() => ask("")} disabled={busy || !online} className="mt-4 w-full rounded-2xl bg-amber-400 py-4 text-xl font-bold text-stone-900">
+          <button type="button" onClick={() => ask("")} disabled={busy || !online} className="kk-btn kk-btn-gold mt-5 w-full py-4 text-xl">
             ☀ {t.todaysAdvice}
           </button>
         </section>
 
         {heard && (
-          <p className="rounded-2xl bg-stone-200 p-3 text-lg">
-            <span className="text-sm font-semibold text-stone-600">🗣 {t.youSaid}</span>
+          <p className="kk-fade ml-8 rounded-3xl rounded-br-md bg-green-100 p-4 text-lg">
+            <span className="kk-label">🗣 {t.youSaid}</span>
             <br />
             {heard}
           </p>
         )}
 
         {busy && (
-          <p className="rounded-2xl bg-white p-4 text-xl font-semibold" aria-live="polite">
+          <p className="kk-card p-4 text-xl font-semibold" aria-live="polite">
             ⏳ {t.thinking}
             {slow && <span className="mt-1 block text-base font-normal text-amber-800">🐢 {t.slow}</span>}
           </p>
         )}
 
         {error && (
-          <p className="rounded-2xl bg-red-100 p-4 text-lg font-semibold text-red-800" role="alert">
+          <p className="rounded-2xl border border-red-300 bg-red-100 p-4 text-lg font-semibold text-red-800" role="alert">
             ⚠ {errorText(t, error)}
           </p>
         )}
 
         {saveState !== "idle" && (
-          <p className={`rounded-full px-4 py-2 text-base font-semibold ${saveState === "learned" ? "bg-green-100 text-green-900" : saveState === "failed" ? "bg-red-100 text-red-800" : "bg-amber-100 text-amber-900"}`} aria-live="polite">
+          <p className={`rounded-full px-4 py-2 text-center text-base font-semibold ${saveState === "learned" ? "bg-green-100 text-green-900" : saveState === "failed" ? "bg-red-100 text-red-800" : "bg-amber-100 text-amber-900"}`} aria-live="polite">
             {saveState === "learned" ? `✓ ${t.learned}` : saveState === "failed" ? `✕ ${t.saveFailed}` : `📝 ${t.learning}`}
           </p>
         )}
 
         {advice && !busy && (
-          <section className="space-y-4">
-            <div className="rounded-3xl bg-white p-5 shadow">
+          <section className="kk-fade space-y-4">
+            <div className="kk-card p-5">
               <div className="flex items-center justify-between gap-2">
-                <h2 className="text-lg font-bold text-stone-600">{t.advice}</h2>
+                <h2 className="text-lg font-bold text-green-900">🌾 {t.advice}</h2>
                 <button
                   type="button"
                   onClick={() => (speaking ? stopSpeaking() : speak([advice.advice, advice.checkIn ?? "", `${t.nextStep}: ${advice.nextStep}`, `${t.when}: ${advice.when}`].filter(Boolean).join(" ")))}
-                  className="rounded-full bg-green-800 px-4 py-2 text-lg font-semibold text-white"
+                  className="kk-btn kk-btn-primary px-4 py-2 text-base"
                 >
                   {speaking ? `■ ${t.stop}` : `🔊 ${t.listen}`}
                 </button>
               </div>
               {advice.fallback && <p className="mt-2 text-base text-amber-800">ⓘ {t.fallbackNote}</p>}
-              <p className="mt-2 text-xl">{advice.advice}</p>
+              <p className="mt-3 text-xl leading-relaxed">{advice.advice}</p>
 
               {advice.checkIn && (
-                <div className="mt-4 rounded-2xl bg-sky-100 p-4">
+                <div className="mt-4 rounded-2xl border border-sky-200 bg-sky-50 p-4">
                   <p className="text-sm font-semibold text-sky-900">❓ {t.checkIn}</p>
                   <p className="mt-1 text-xl font-semibold">{advice.checkIn}</p>
                   <div className="mt-3 grid grid-cols-3 gap-2">
-                    <button type="button" onClick={() => ask(t.mem_worked, "outcome")} className="rounded-2xl bg-green-700 px-2 py-3 text-base font-bold text-white">
+                    <button type="button" onClick={() => ask(t.mem_worked, "outcome")} className="kk-btn rounded-2xl bg-green-700 px-2 py-3 text-base text-white">
                       👍 {t.outcomeWorked}
                     </button>
-                    <button type="button" onClick={() => ask(t.mem_notWorked, "outcome")} className="rounded-2xl bg-red-700 px-2 py-3 text-base font-bold text-white">
+                    <button type="button" onClick={() => ask(t.mem_notWorked, "outcome")} className="kk-btn rounded-2xl bg-red-700 px-2 py-3 text-base text-white">
                       👎 {t.outcomeNotWorked}
                     </button>
-                    <button type="button" onClick={() => ask(t.mem_notDone, "outcome")} className="rounded-2xl bg-stone-600 px-2 py-3 text-base font-bold text-white">
+                    <button type="button" onClick={() => ask(t.mem_notDone, "outcome")} className="kk-btn rounded-2xl bg-stone-600 px-2 py-3 text-base text-white">
                       ⏳ {t.outcomeNotDone}
                     </button>
                   </div>
@@ -534,36 +558,37 @@ export default function App() {
             </div>
 
             {/* Every conversation ends here: exactly one next step, and when. */}
-            <div className="rounded-3xl border-4 border-green-800 bg-green-50 p-5">
-              <h2 className="text-lg font-bold text-green-900">➜ {t.nextStep}</h2>
-              <p className="mt-1 text-2xl font-bold leading-snug">{advice.nextStep}</p>
-              <p className="mt-3 rounded-2xl bg-white p-3 text-xl">
-                <span className="font-bold">🕒 {t.when}:</span> {advice.when}
-                <span className="block text-base text-stone-600">📅 {fmtDate(advice.whenDate, lang)}</span>
+            <div className="kk-next p-5">
+              <h2 className="inline-block rounded-full px-3 py-1 text-sm font-bold" style={{ background: "#e9b949", color: "#3b2a05" }}>➜ {t.nextStep}</h2>
+              <p className="mt-3 text-2xl font-bold leading-snug">{advice.nextStep}</p>
+              <p className="kk-when mt-4 p-4 text-xl">
+                <span className="kk-label block">🕒 {t.when}</span>
+                <span className="font-bold">{advice.when}</span>
+                <span className="block text-base text-stone-700">📅 {fmtDate(advice.whenDate, lang)}</span>
               </p>
               {reply === "none" ? (
                 <div className="mt-4 grid grid-cols-2 gap-3">
-                  <button type="button" onClick={() => answerStep(true)} className="rounded-2xl bg-green-800 py-4 text-xl font-bold text-white">
+                  <button type="button" onClick={() => answerStep(true)} className="kk-btn kk-btn-gold py-4 text-xl">
                     ✓ {t.willDo}
                   </button>
-                  <button type="button" onClick={() => answerStep(false)} className="rounded-2xl border-2 border-stone-500 bg-white py-4 text-xl font-bold">
+                  <button type="button" onClick={() => answerStep(false)} className="kk-btn kk-btn-ghost py-4 text-xl">
                     ✕ {t.cannotDo}
                   </button>
                 </div>
               ) : (
-                <p className="mt-4 text-lg font-semibold text-green-900">✓ {consented ? t.answerNoted : t.notSaving}</p>
+                <p className="mt-4 rounded-2xl bg-white/15 p-3 text-lg font-semibold">✓ {consented ? t.answerNoted : t.notSaving}</p>
               )}
               <WhatsAppButton lang={lang} text={stepMessage(lang, advice.nextStep, advice.when, fmtDate(advice.whenDate, lang))} />
             </div>
 
-            <div className="rounded-3xl bg-white p-5 shadow">
-              <h2 className="text-lg font-bold text-stone-600">📒 {t.usedFromMemory}</h2>
+            <div className="kk-card p-5">
+              <h2 className="text-lg font-bold text-green-900">📒 {t.usedFromMemory}</h2>
               {advice.usedFacts.length === 0 ? (
                 <p className="mt-2 text-lg">{advice.knownFacts === 0 ? t.nothingUsed : "—"}</p>
               ) : (
                 <ul className="mt-2 space-y-2">
                   {advice.usedFacts.map((f) => (
-                    <li key={f.id} className="rounded-xl bg-amber-50 p-3 text-lg">
+                    <li key={f.id} className="rounded-2xl border border-amber-200 bg-amber-50 p-3 text-lg">
                       {f.text}
                       {f.date && <span className="block text-sm text-stone-500">📅 {fmtDate(f.date, lang)}</span>}
                     </li>
@@ -572,11 +597,26 @@ export default function App() {
               )}
             </div>
 
-            <p className="rounded-2xl bg-stone-200 p-3 text-base">⚠ {t.caution}</p>
+            <p className="rounded-2xl border border-stone-300 bg-stone-100 p-3 text-sm text-stone-700">⚠ {t.caution}</p>
           </section>
         )}
 
-        <section className="rounded-2xl border-2 border-dashed border-purple-300 p-3 text-base">
+        {consented && (
+          <PlotTimeline lang={lang} farmerId={farmer.id} todayIso={todayIso} refreshKey={`${demoDaysAgo}|${saveState}|${sheet ?? "closed"}`} />
+        )}
+
+        {consented && (
+          <DamageRecord
+            lang={lang}
+            farmerId={farmer.id}
+            farmerName={lang === "bn" ? farmer.name : farmer.nameEn}
+            placeName={placeName(farmer.placeKey)}
+            todayIso={todayIso}
+            refreshKey={`${demoDaysAgo}|${saveState}|${sheet ?? "closed"}`}
+          />
+        )}
+
+        <section className="rounded-2xl border-2 border-dashed border-purple-300 bg-white/60 p-3 text-base">
           <button type="button" onClick={() => setShowDemo((v) => !v)} className="font-semibold text-purple-800">
             🎬 {t.demoAid} {showDemo ? "▲" : "▼"}
           </button>
@@ -600,24 +640,24 @@ export default function App() {
         </section>
 
         <p className="text-center">
-          <Link href="/village" className="text-base text-green-900 underline">
+          <Link href="/village" className="kk-btn kk-btn-soft px-5 py-2 text-base">
             🏘 {t.villageView}
           </Link>
         </p>
       </main>
 
-      <nav className="fixed inset-x-0 bottom-0 z-10 border-t-2 border-stone-200 bg-white">
-        <div className="mx-auto grid max-w-xl grid-cols-3 gap-1 p-2">
-          <button type="button" onClick={() => setSheet("notebook")} className="rounded-xl py-2 text-base font-semibold active:bg-stone-100">
-            <span className="block text-2xl" aria-hidden="true">📒</span>
+      <nav className="kk-tabbar fixed inset-x-0 bottom-0 z-10">
+        <div className="mx-auto grid max-w-xl grid-cols-3 gap-1 px-2 py-2">
+          <button type="button" onClick={() => setSheet("notebook")} className="kk-tab">
+            <span className="kk-tab-icon" aria-hidden="true">📒</span>
             {t.notebook}
           </button>
-          <button type="button" onClick={() => setSheet("record")} disabled={!consented} className="rounded-xl py-2 text-base font-semibold active:bg-stone-100">
-            <span className="block text-2xl" aria-hidden="true">➕</span>
+          <button type="button" onClick={() => setSheet("record")} disabled={!consented} className="kk-tab kk-tab-main">
+            <span className="kk-tab-icon" aria-hidden="true">＋</span>
             {t.addRecord}
           </button>
-          <button type="button" onClick={() => setSheet("change")} className="rounded-xl py-2 text-base font-semibold active:bg-stone-100">
-            <span className="block text-2xl" aria-hidden="true">🔄</span>
+          <button type="button" onClick={() => setSheet("change")} className="kk-tab">
+            <span className="kk-tab-icon" aria-hidden="true">🔄</span>
             {t.changed}
           </button>
         </div>

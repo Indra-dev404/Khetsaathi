@@ -62,8 +62,7 @@ export function WhatsAppButton({ lang, text, className }: { lang: Lang; text: st
       href={whatsappLink(text)}
       target="_blank"
       rel="noopener noreferrer"
-      className={className ?? "mt-3 block w-full rounded-2xl py-3 text-center text-lg font-bold text-white"}
-      style={{ backgroundColor: "#128C7E" }}
+      className={className ?? "kk-btn kk-btn-wa mt-3 w-full py-3 text-lg"}
     >
       📲 {L[lang].whatsapp}
     </a>
@@ -143,18 +142,18 @@ export function TodayTask(props: {
   const date = fmtDate(task.date, lang);
 
   return (
-    <section className="rounded-3xl border-4 border-amber-500 bg-amber-50 p-5">
-      <h2 className="text-lg font-bold text-amber-900">📌 {l.title}</h2>
-      <p className="mt-1 text-xl font-bold leading-snug">{shown}</p>
-      <p className="mt-1 text-sm text-stone-600">
+    <section className="kk-task kk-fade p-5">
+      <h2 className="inline-block rounded-full px-3 py-1 text-sm font-bold" style={{ background: "#e9b949", color: "#3b2a05" }}>📌 {l.title}</h2>
+      <p className="mt-3 text-xl font-bold leading-snug">{shown}</p>
+      <p className="mt-2 text-sm text-stone-600">
         📒 {l.from}
         {date ? ` · 📅 ${date}` : ""}
       </p>
-      <div className="mt-3 grid grid-cols-2 gap-2">
-        <button type="button" onClick={onCheck} disabled={disabled} className="rounded-2xl bg-green-800 px-2 py-3 text-base font-bold text-white">
+      <div className="mt-4 grid gap-2" style={{ gridTemplateColumns: "1fr auto" }}>
+        <button type="button" onClick={onCheck} disabled={disabled} className="kk-btn kk-btn-primary px-2 py-3 text-base">
           ✅ {l.check}
         </button>
-        <button type="button" onClick={() => onSpeak(`${l.title}: ${shown}`)} className="rounded-2xl border-2 border-stone-400 bg-white px-2 py-3 text-base font-bold">
+        <button type="button" onClick={() => onSpeak(`${l.title}: ${shown}`)} className="kk-btn kk-btn-ghost px-5 py-3 text-base">
           🔊 {l.listen}
         </button>
       </div>

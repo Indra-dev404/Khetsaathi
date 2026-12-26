@@ -17,7 +17,7 @@ function Sheet(props: { title: string; closeLabel: string; onClose: () => void; 
       <div className="max-h-[92vh] w-full max-w-xl overflow-y-auto rounded-t-3xl bg-white p-5 sm:rounded-3xl">
         <div className="mb-4 flex items-start justify-between gap-3">
           <h2 className="text-2xl font-bold">{props.title}</h2>
-          <button type="button" onClick={props.onClose} className="rounded-full bg-stone-200 px-4 py-2 text-base font-semibold">
+          <button type="button" onClick={props.onClose} className="shrink-0 whitespace-nowrap rounded-full bg-stone-200 px-4 py-2 text-base font-semibold">
             ✕ {props.closeLabel}
           </button>
         </div>

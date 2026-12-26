@@ -39,15 +39,13 @@ export function VoiceBox(props: {
             disabled={disabled}
             onClick={listen.listening ? listen.stop : listen.start}
             aria-label={listen.listening ? t.tapToStop : t.tapToSpeak}
-            className={`flex items-center justify-center rounded-full text-white shadow-lg ${big ? "h-36 w-36" : "h-20 w-20"} ${
-              listen.listening ? "kk-listening bg-red-600" : "bg-green-800 active:bg-green-900"
-            }`}
+            className={`kk-mic flex items-center justify-center rounded-full ${big ? "h-36 w-36" : "h-20 w-20"} ${listen.listening ? "kk-mic-on kk-listening" : ""}`}
           >
             <svg viewBox="0 0 24 24" className={big ? "h-16 w-16" : "h-9 w-9"} fill="currentColor" aria-hidden="true">
               <path d="M12 15a3.5 3.5 0 0 0 3.5-3.5v-6a3.5 3.5 0 0 0-7 0v6A3.5 3.5 0 0 0 12 15Zm6-3.5a1 1 0 1 0-2 0 4 4 0 0 1-8 0 1 1 0 1 0-2 0 6 6 0 0 0 5 5.91V20H9a1 1 0 1 0 0 2h6a1 1 0 1 0 0-2h-2v-2.59a6 6 0 0 0 5-5.91Z" />
             </svg>
           </button>
-          <p className={`text-center font-semibold ${big ? "text-xl" : "text-base"}`} aria-live="polite">
+          <p className={`text-center font-bold ${big ? "mt-4 text-xl text-green-900" : "mt-2 text-base"}`} aria-live="polite">
             {listen.listening ? listen.interim || t.listening : t.tapToSpeak}
           </p>
           {listen.error === "blocked" && <p className="text-center text-red-700">{t.micBlocked}</p>}
@@ -64,9 +62,9 @@ export function VoiceBox(props: {
             placeholder={props.placeholder ?? t.typeHere}
             disabled={disabled}
             maxLength={1000}
-            className="min-w-0 flex-1 rounded-xl border-2 border-stone-300 bg-white px-3 py-3 text-lg"
+            className="kk-input min-w-0 flex-1"
           />
-          <button type="button" onClick={submit} disabled={disabled || !typed.trim()} className="rounded-xl bg-green-800 px-4 py-3 text-lg font-semibold text-white">
+          <button type="button" onClick={submit} disabled={disabled || !typed.trim()} className="kk-btn kk-btn-primary px-4 py-3 text-lg">
             {t.send}
           </button>
         </div>
