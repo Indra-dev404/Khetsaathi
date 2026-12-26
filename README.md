@@ -82,6 +82,14 @@ Choices worth knowing:
 
 What is not claimed: it has not been tried with real farmers, the Bengali has not yet had a native speaker's check, and it does not replace the agriculture office.
 
+## Added on the final day (26 Dec 2026)
+
+- **Pending task card**: on opening, the farmer sees the step they agreed to last time, read from their own Geniffy space (`src/app/ui/TodayTask.tsx`).
+- **WhatsApp button**: send the next step to a family member's phone.
+- **Bengali memory notes**: Geniffy's notes are re-worded into simple Bengali for the screen. Nothing extra is saved (`src/app/api/bangla/route.ts`).
+- **Plot timeline**: dated history of each plot, newest first (`src/app/ui/PlotTimeline.tsx`).
+- **Damage record**: one page of damage and pest entries to share or print. It is the farmer's own record, not an official certificate (`src/app/ui/DamageRecord.tsx`).
+- **UI refresh** after first-round judge feedback.
 ## How it works
 
 ![Architecture](docs/architecture.svg)
