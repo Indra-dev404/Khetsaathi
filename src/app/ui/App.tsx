@@ -9,6 +9,7 @@ import { NotebookSheet, RecordSheet, fmtDate } from "./Sheets";
 import { TodayTask, WhatsAppButton, stepMessage } from "./TodayTask";
 import { PlotTimeline } from "./PlotTimeline";
 import { DamageRecord } from "./DamageRecord";
+import { StormMode } from "./StormMode";
 
 type SaveState = "idle" | "learning" | "learned" | "failed";
 
@@ -475,6 +476,16 @@ export default function App() {
         )}
 
         <WeatherStrip t={t} lang={lang} weather={advice?.weather ?? placeWeather} loading={weatherLoading} key={advice?.today ?? "none"} />
+
+        <StormMode
+          lang={lang}
+          farmerId={farmer.id}
+          todayIso={todayIso}
+          refreshKey={`${demoDaysAgo}|${saveState}`}
+          consented={consented}
+          realAlert={(advice?.weather ?? placeWeather)?.alert !== undefined && (advice?.weather ?? placeWeather)?.alert !== "none"}
+          onSpeak={speak}
+        />
 
         {consented && !advice && (
           <TodayTask
