@@ -6,6 +6,7 @@ import { STRINGS, type Lang, type Strings } from "./strings";
 import { listenSupported, useSpeak } from "./speech";
 import { VoiceBox } from "./VoiceBox";
 import { NotebookSheet, RecordSheet, fmtDate } from "./Sheets";
+import { TodayTask, WhatsAppButton, stepMessage } from "./TodayTask";
 
 type SaveState = "idle" | "learning" | "learned" | "failed";
 
@@ -451,6 +452,18 @@ export default function App() {
 
         <WeatherStrip t={t} lang={lang} weather={advice?.weather ?? placeWeather} loading={weatherLoading} key={advice?.today ?? "none"} />
 
+        {consented && !advice && (
+          <TodayTask
+            lang={lang}
+            farmerId={farmer.id}
+            todayIso={todayIso}
+            refreshKey={`${demoDaysAgo}|${saveState === "learned" ? "learned" : "open"}`}
+            disabled={busy || !online}
+            onCheck={() => ask("")}
+            onSpeak={speak}
+          />
+        )}
+
         <section className="rounded-3xl bg-white p-5 shadow">
           <VoiceBox t={t} lang={lang} canListen={canListen} disabled={busy || !online} onText={(text) => ask(text)} />
           <button type="button" onClick={() => ask("")} disabled={busy || !online} className="mt-4 w-full rounded-2xl bg-amber-400 py-4 text-xl font-bold text-stone-900">
@@ -540,6 +553,7 @@ export default function App() {
               ) : (
                 <p className="mt-4 text-lg font-semibold text-green-900">✓ {consented ? t.answerNoted : t.notSaving}</p>
               )}
+              <WhatsAppButton lang={lang} text={stepMessage(lang, advice.nextStep, advice.when, fmtDate(advice.whenDate, lang))} />
             </div>
 
             <div className="rounded-3xl bg-white p-5 shadow">
